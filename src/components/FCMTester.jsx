@@ -1,24 +1,10 @@
-import React, { useEffect } from 'react';
-import { useAuth } from '../contexts/AuthContext';
+import React from 'react';
 import { useFCM } from '../fcm-module/useFCM';
 import NotificationButton from '../fcm-module/NotificationButton';
-import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 
-export default function Dashboard() {
-    const { currentUser, logout } = useAuth();
-    const { fcmToken, permissionStatus, requestPermission } = useFCM(currentUser);
-    const navigate = useNavigate();
-
-    const handleLogout = async () => {
-        try {
-            await logout();
-            navigate('/login');
-            toast.success("Logged out");
-        } catch (error) {
-            toast.error("Logout failed");
-        }
-    };
+export default function FCMTester() {
+    const { fcmToken, permissionStatus, requestPermission } = useFCM();
 
     const copyToken = () => {
         if (fcmToken) {
@@ -30,11 +16,7 @@ export default function Dashboard() {
     return (
         <div className="dashboard-container">
             <header>
-                <h2>Dashboard</h2>
-                <div className="user-info">
-                    <span>{currentUser?.email || "Anonymous User"}</span>
-                    <button onClick={handleLogout} className="btn-logout">Logout</button>
-                </div>
+                <h2>React FCM Demo</h2>
             </header>
 
             <main>

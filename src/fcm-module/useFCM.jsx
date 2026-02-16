@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
 import { getToken, onMessage } from "firebase/messaging";
-import { messaging, db } from "./firebase";
-import { doc, setDoc, serverTimestamp } from "firebase/firestore";
+import { messaging } from "./firebase";
 import toast from "react-hot-toast";
 
-export function useFCM(currentUser) {
+export function useFCM() {
     const [fcmToken, setFcmToken] = useState(null);
     const [permissionStatus, setPermissionStatus] = useState(Notification.permission);
 
@@ -20,31 +19,12 @@ export function useFCM(currentUser) {
                 });
                 console.log("FCM Token:", token);
                 setFcmToken(token);
-
-                // Save to Firestore if user is logged in
-                if (currentUser && token) {
-                    saveTokenToFirestore(currentUser, token);
-                }
             } else {
                 toast.error("Notification permission denied");
             }
         } catch (error) {
             console.error("Error requesting permission:", error);
             toast.error("Failed to enable notifications");
-        }
-    };
-
-    // 2. Save Token to Firestore
-    const saveTokenToFirestore = async (user, token) => {
-        try {
-            await setDoc(doc(db, "fcmTokens", user.uid), {
-                token: token,
-                email: user.email,
-                updatedAt: serverTimestamp(),
-            });
-            console.log("Token saved to Firestore");
-        } catch (error) {
-            console.error("Error saving token:", error);
         }
     };
 

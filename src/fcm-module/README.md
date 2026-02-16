@@ -30,7 +30,7 @@ import { useFCM } from './fcm-module/useFCM';
 import NotificationButton from './fcm-module/NotificationButton';
 
 // In your component
-const { fcmToken, permissionStatus, requestPermission } = useFCM(userObject);
+const { fcmToken, permissionStatus, requestPermission } = useFCM();
 
 return (
   <NotificationButton 
